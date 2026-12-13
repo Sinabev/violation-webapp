@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Düldül App</title>
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Top Toolbar */
+        .top-bar {
+            width: 100%;
+            height: 50px;
+            background: #784eb1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .menu-button {
+            font-size: 20px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: bold;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            left: -250px;
+            padding: 20px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 15px 0;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .sidebar .close-btn {
+            font-size: 22px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* Main Content */
+        .content {
+            margin-top: 60px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Error Log Box */
+        .error-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid red;
+            text-align: left;
+        }
+
+        .error-box h2 {
+            color: red;
+            font-size: 18px;
+        }
+
+        .error-box p {
+            font-size: 14px;
+        }
+
+        /* Date Header */
+        .date-header {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+            text-align: left;
+            padding: 10px;
+            border-bottom: 2px solid #784eb1;
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            width: 100%;
+            height: 50px;
+            background: #784eb1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+        }
+
+        .bottom-bar .support-button {
+            background: white;
+            color: #784eb1;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .copyright {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .copyright-icon {
+            margin-right: 5px;
+            font-size: 16px;
+        }
+    /* Keep the original fixed bars, but prevent them covering content and navigation. */
+        .sidebar { z-index: 1100; }
+        .content { padding-bottom: 80px; }
+        .app-title { font-size: clamp(13px, 3.8vw, 18px); }
+        .date-header { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">✖</button>
+        <a onclick="loadPage('home')">Home</a>
+        <a onclick="loadPage('history')">History of Logs</a>
+        <a onclick="loadPage('about')">About Us</a>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <button class="menu-button" onclick="toggleSidebar()">☰</button>
+        <div class="app-title">Walkway Human Detection Error Logs</div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content" id="content">
+        <!-- Error Logs Container -->
+        <div id="error-container"></div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+        <div class="copyright">
+            <span class="copyright-icon">©</span> Düldül 2025
+        </div>
+        <button class="support-button" onclick="sendSupportEmail()">Support</button>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

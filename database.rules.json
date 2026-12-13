@@ -1,0 +1,1 @@
+{"rules":{".read":false,".write":false,"violations":{".read":"auth != null && auth.token.viewer === true",".write":false}}}
